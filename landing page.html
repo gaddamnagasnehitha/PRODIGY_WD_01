@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landing Page</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111;
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-links a:hover {
+    color: yellow;
+}
+
+/* Sections */
+section {
+    display: none;
+    height: 100vh;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.active {
+    display: block;
+}
+
+.home {
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    color: white;
+}
+
+.services {
+    background: purple;
+    color:white;
+}
+
+.contact {
+    background: #15ae15;
+    color: white;
+}
+
+h1 {
+    margin-bottom: 15px;
+}
+
+p {
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+/* Mobile */
+.menu-toggle {
+    display: none;
+    color: rgb(44, 190, 66);
+    font-size: 22px;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #ba2b2b;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        padding: 15px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">MyBrand</div>
+    <ul class="nav-links" id="navLinks">
+        <li><a onclick="showSection('home')">Home</a></li>
+        <li><a onclick="showSection('services')">Services</a></li>
+        <li><a onclick="showSection('contact')">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+</nav>
+
+<!-- Home Section -->
+<section class="home active" id="home">
+    <h1>Welcome to Our Website</h1>
+    <p>This is the home section. Only this content is visible when you click Home. We build modern websites with clean design and smooth user experience.</p>
+</section>
+
+<!-- Services Section -->
+<section class="services" id="services">
+    <h1>Our Services</h1>
+    <p>We offer web development, UI/UX design, and responsive solutions to make your website fast, attractive, and user-friendly.</p>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <h1>Contact Us</h1>
+    <p>Email: contact@mybrand.com<br>Phone: +91 98765 43210</p>
+</section>
+
+<script>
+// Show only selected section
+function showSection(sectionId) {
+    document.querySelectorAll("section").forEach(sec => {
+        sec.classList.remove("active");
+    });
+
+    document.getElementById(sectionId).classList.add("active");
+}
+
+// Mobile Menu
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("navLinks");
+
+toggle.addEventListener("click", () => {
+    nav.classList.toggle("show");
+});
+</script>
+
+</body>
+</html>
